@@ -1,0 +1,46 @@
+@model StudentMvcLab.Models.Department
+
+@{
+    ViewData["Title"] = "Department Details";
+}
+
+<h1 class="h3 mb-3">Department Details</h1>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">@Model.Name</h4>
+    </div>
+    <div class="card-body">
+        <p class="mb-1"><strong>Department ID:</strong> @Model.Id</p>
+        <p class="mb-0"><strong>Assigned Courses:</strong> @Model.Courses.Count</p>
+    </div>
+</div>
+
+<h5 class="mb-3">Courses under this Department</h5>
+
+@if (!Model.Courses.Any())
+{
+    <div class="alert alert-warning">This department has no assigned courses yet.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Course Title</th>
+                <th class="text-center">Credits</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var course in Model.Courses)
+            {
+                <tr>
+                    <td>@course.Title</td>
+                    <td class="text-center">@course.Credits</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="Index" class="btn btn-secondary mt-2">Back to Departments</a>

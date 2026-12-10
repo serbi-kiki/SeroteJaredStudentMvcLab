@@ -1,0 +1,49 @@
+@model StudentMvcLab.Models.Course
+
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<h1 class="h3 mb-3">Course Details</h1>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">@Model.Title</h4>
+        <span class="badge bg-light text-dark">@Model.Credits credits</span>
+    </div>
+    <div class="card-body">
+        <p class="mb-1"><strong>Course ID:</strong> @Model.Id</p>
+        <p class="mb-0"><strong>Department:</strong> @Model.Department?.Name</p>
+    </div>
+</div>
+
+<h5 class="mb-3">Enrolled Students (@Model.Enrollments.Count)</h5>
+
+@if (!Model.Enrollments.Any())
+{
+    <div class="alert alert-warning">No students are enrolled in this course yet.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Enrollment ID</th>
+                <th>Student Name</th>
+                <th>Program</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var e in Model.Enrollments)
+            {
+                <tr>
+                    <td>@e.Id</td>
+                    <td>@e.Student?.Name</td>
+                    <td>@e.Student?.Course</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="Index" class="btn btn-secondary mt-2">Back to Courses</a>

@@ -1,0 +1,33 @@
+@model StudentMvcLab.Models.Enrollment
+
+@{
+    ViewData["Title"] = "Delete Enrollment";
+}
+
+<h1 class="h3 mb-3 text-danger">Delete Enrollment</h1>
+
+<h3 class="h5">Are you sure you want to delete this enrollment?</h3>
+
+<div class="card card-body shadow-sm mb-3">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Enrollment ID</dt>
+        <dd class="col-sm-9">@Model.Id</dd>
+
+        <dt class="col-sm-3">Student</dt>
+        <dd class="col-sm-9">@Model.Student?.Name</dd>
+
+        <dt class="col-sm-3">Course</dt>
+        <dd class="col-sm-9">@Model.Course?.Title</dd>
+    </dl>
+</div>
+
+<form asp-action="Delete" class="card card-body shadow-sm">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</form>
