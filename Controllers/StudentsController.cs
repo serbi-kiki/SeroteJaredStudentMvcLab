@@ -22,7 +22,7 @@ public class StudentsController : Controller
     }
 
     // GET: Students/Details/5
-    // Multi-level eager loading: Student -> Enrollments -> Course -> Department.
+    // load the student together with their enrollments, courses and departments
     public async Task<IActionResult> Details(int id)
     {
         var student = await _context.Students

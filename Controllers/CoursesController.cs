@@ -16,7 +16,7 @@ public class CoursesController : Controller
     }
 
     // GET: Courses
-    // Supports server-side search by course title and filtering by department.
+    // searchString = text typed in the search box, departmentId = chosen department
     public async Task<IActionResult> Index(string? searchString, int? departmentId)
     {
         var query = _context.Courses
