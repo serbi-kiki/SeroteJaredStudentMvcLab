@@ -61,6 +61,40 @@ database is created automatically from the `Migrations/` folder.
 | Students | 5 |
 | Enrollments | 10 |
 
+## Final Activity #3 Features
+
+### 1. Course search and department filter (server-side)
+
+`CoursesController.Index(string? searchString, int? departmentId)` filters the
+`IQueryable` *before* it is materialised, so filtering happens in SQL rather
+than in memory. The Razor view exposes a Bootstrap filter card with a title
+search box, a department drop-down populated through `ViewBag.Departments`,
+and Filter/Reset buttons. The active search term and department stay selected
+after the postback.
+
+### 2. Student details with enrolled subjects
+
+`StudentsController.Details(int id)` uses multi-level eager loading:
+
+```csharp
+_context.Students
+    .Include(s => s.Enrollments)
+        .ThenInclude(e => e.Course)
+            .ThenInclude(c => c!.Department)
+```
+
+`Views/Students/Details.cshtml` renders the student profile card plus a table
+of enrolled courses (enrollment ID, course title, department), with a warning
+alert for students who have no enrollments. A **Details** button was added to
+the Students list.
+
+### 3. Relational delete protection
+
+`DepartmentsController.DeleteConfirmed` loads the department together with its
+courses; when courses exist it adds a model error and returns the Delete view
+instead of removing the row. `Views/Departments/Delete.cshtml` renders that
+message through `<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>`.
+
 ## Project Structure
 
 ```
