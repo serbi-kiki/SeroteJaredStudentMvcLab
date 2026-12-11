@@ -110,23 +110,36 @@ public class DepartmentsController : Controller
             return NotFound();
         }
 
-        var department = await _context.Departments.FindAsync(id);
+        var department = await _context.Departments
+            .Include(d => d.Courses)
+            .FirstOrDefaultAsync(d => d.Id == id);
+
         return department == null ? NotFound() : View(department);
     }
 
     // POST: Departments/Delete/5
+    // do not delete a department that still has courses,
+    // because those courses would be left without a department
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var department = await _context.Departments.FindAsync(id);
-        if (department == null)
+        var department = await _context.Departments
+            .Include(d => d.Courses)
+            .FirstOrDefaultAsync(d => d.Id == id);
+
+        if (department == null) return NotFound();
+
+        if (department.Courses.Any())
         {
-            return NotFound();
+            ModelState.AddModelError(string.Empty,
+                "Cannot delete this department because it still has assigned courses.");
+            return View("Delete", department);
         }
 
         _context.Departments.Remove(department);
         await _context.SaveChangesAsync();
+
         return RedirectToAction(nameof(Index));
     }
 

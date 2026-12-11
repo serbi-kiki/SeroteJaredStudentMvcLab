@@ -9,6 +9,35 @@
     <a asp-action="Create" class="btn btn-primary">Create New Course</a>
 </div>
 
+<form asp-action="Index" method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label fw-semibold">Search Course Title</label>
+            <input type="text" name="searchString" value="@ViewBag.CurrentSearch"
+                   class="form-control" placeholder="e.g., ADET, OOP..." />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-semibold">Filter by Department</label>
+            <select name="departmentId" asp-items="ViewBag.Departments" class="form-select">
+                <option value="">-- All Departments --</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary w-100">Filter</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </div>
+</form>
+
+<p class="text-muted small">
+    Showing <strong>@Model.Count()</strong> course(s)
+    @if (!string.IsNullOrWhiteSpace(ViewBag.CurrentSearch as string))
+    {
+        <span>matching &ldquo;<strong>@ViewBag.CurrentSearch</strong>&rdquo;</span>
+    }
+    &mdash; results update on the server after each filter.
+</p>
+
 <table class="table table-bordered table-striped table-hover align-middle">
     <thead class="table-dark">
         <tr>
@@ -20,19 +49,28 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (var item in Model)
+        @if (!Model.Any())
         {
             <tr>
-                <td>@item.Title</td>
-                <td class="text-center">@item.Credits</td>
-                <td>@item.Department?.Name</td>
-                <td class="text-center">@item.Enrollments.Count</td>
-                <td class="text-end">
-                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Details</a>
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
-                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
-                </td>
+                <td colspan="5" class="text-center text-muted">No courses matched your search.</td>
             </tr>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td class="text-center">@item.Credits</td>
+                    <td>@item.Department?.Name</td>
+                    <td class="text-center">@item.Enrollments.Count</td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Details</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+            }
         }
     </tbody>
 </table>

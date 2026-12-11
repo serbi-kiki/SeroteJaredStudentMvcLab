@@ -18,14 +18,14 @@ public class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        // A Department owns many Courses; a Course belongs to one Department.
+        // one department can have many courses
         modelBuilder.Entity<Course>()
             .HasOne(c => c.Department)
             .WithMany(d => d.Courses)
             .HasForeignKey(c => c.DepartmentId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // Enrollment links a Student to a Course.
+        // one student can have many enrollments
         modelBuilder.Entity<Enrollment>()
             .HasOne(e => e.Student)
             .WithMany(s => s.Enrollments)
@@ -38,7 +38,7 @@ public class AppDbContext : DbContext
             .HasForeignKey(e => e.CourseId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // A student may only enroll once in a given course.
+        // the same student cannot enroll twice in the same course
         modelBuilder.Entity<Enrollment>()
             .HasIndex(e => new { e.StudentId, e.CourseId })
             .IsUnique();
@@ -48,14 +48,14 @@ public class AppDbContext : DbContext
 
     private static void SeedData(ModelBuilder modelBuilder)
     {
-        // ---- 3 Departments ----
+        // sample departments
         modelBuilder.Entity<Department>().HasData(
             new Department { Id = 1, Name = "College of Computer Studies" },
             new Department { Id = 2, Name = "College of Engineering" },
             new Department { Id = 3, Name = "College of Business Administration" }
         );
 
-        // ---- 6 Courses ----
+        // sample courses
         modelBuilder.Entity<Course>().HasData(
             new Course { Id = 1, Title = "ADET - Application Development and Emerging Technologies", Credits = 3, DepartmentId = 1 },
             new Course { Id = 2, Title = "OOP - Object-Oriented Programming", Credits = 3, DepartmentId = 1 },
@@ -65,7 +65,7 @@ public class AppDbContext : DbContext
             new Course { Id = 6, Title = "ACCTG1 - Financial Accounting 1", Credits = 3, DepartmentId = 3 }
         );
 
-        // ---- 5 Students ----
+        // sample students
         modelBuilder.Entity<Student>().HasData(
             new Student { Id = 1, Name = "Serote, Jared Ethan V.", Age = 20, Course = "BSCS" },
             new Student { Id = 2, Name = "Santos, Maria Clara D.", Age = 19, Course = "BSCS" },
@@ -74,7 +74,7 @@ public class AppDbContext : DbContext
             new Student { Id = 5, Name = "Soberano, Liza A.", Age = 20, Course = "BSBA" }
         );
 
-        // ---- 10 Enrollments ----
+        // sample enrollments
         modelBuilder.Entity<Enrollment>().HasData(
             new Enrollment { Id = 1, StudentId = 1, CourseId = 1 },
             new Enrollment { Id = 2, StudentId = 1, CourseId = 2 },
